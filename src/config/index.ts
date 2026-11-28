@@ -6,15 +6,16 @@ const scholarSearch = (title: string) =>
   `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${title}"`)}`;
 
 export const SITE_CONFIG: SiteConfig = {
-  title: "AnnaCarolina Garza — Developmental Cognitive Neuroscience",
+  title: "AnnaCarolina Garza — Education Research & Cognitive Neuroscience",
   author: "AnnaCarolina Garza",
   description:
-    "AnnaCarolina Garza is a researcher at The University of Texas at Austin studying how the developing brain supports learning, using MRI in children and adolescents.",
+    "AnnaCarolina Garza is a Research Associate at Gibson Consulting Group in Austin, Texas, with a background in developmental cognitive neuroscience from The University of Texas at Austin.",
   lang: "en",
   initials: "AG",
   navLinks: [
-    { text: "Research", href: "#research" },
+    { text: "Experience", href: "#experience" },
     { text: "Publications", href: "#publications" },
+    { text: "Education", href: "#education" },
     { text: "About", href: "#about" },
   ],
   socialLinks: [
@@ -26,10 +27,10 @@ export const SITE_CONFIG: SiteConfig = {
 export const SITE_CONTENT: SiteContent = {
   hero: {
     name: "AnnaCarolina Garza",
-    specialty: "Developmental Cognitive Neuroscience",
-    affiliation: "The University of Texas at Austin",
+    specialty: "Education Research & Evaluation",
+    affiliation: "Research Associate · Gibson Consulting Group · Austin, TX",
     summary:
-      "I study how brain networks in children and adolescents support goal-directed behavior and academic learning, including among English learners, using functional and resting-state MRI.",
+      "I help school districts and education agencies make evidence-based decisions. Before Gibson, I spent five years in UT Austin's Developmental Cognitive Neuroscience Lab studying how children's brain networks support learning, including among English learners.",
     ctaHref: SCHOLAR,
     ctaText: "View Google Scholar",
     // TODO: add a public contact email if desired, e.g. email: "name@utexas.edu"
@@ -39,6 +40,90 @@ export const SITE_CONTENT: SiteContent = {
       { label: "i10-index", value: "2" },
     ],
   },
+  // Role descriptions are drafted from LinkedIn titles/skills, Gibson Consulting
+  // Group's published research & evaluation services, and her publications.
+  // TODO: have AnnaCarolina review and adjust the bullets.
+  experience: [
+    {
+      company: "Gibson Consulting Group",
+      location: "Austin, Texas · Full-time",
+      href: "https://www.gibsonconsult.com/",
+      roles: [
+        {
+          position: "Research Associate",
+          startDate: "Aug 2025",
+          endDate: "Present",
+          summary: [
+            "Conducts applied educational research and program evaluations for school districts, state education agencies, and other educational organizations.",
+            "Cleans, manages, and analyzes large administrative and survey datasets using documented, reproducible workflows.",
+            "Helps design surveys, interview guides, and focus-group protocols, and supports multi-site data collection.",
+            "Translates findings into technical reports, presentations, and dashboards that education leaders can act on.",
+          ],
+        },
+        {
+          position: "Project Coordinator",
+          startDate: "Jul 2023",
+          endDate: "Sep 2025",
+          summary: [
+            "Coordinated timelines, deliverables, and client communication across evaluation, research, and performance-review projects for educational clients.",
+            "Organized data collection logistics with participating districts, including surveys, interviews, and site visits.",
+            "Maintained project trackers and data in Microsoft Excel and prepared written client deliverables.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Developmental Cognitive Neuroscience Lab, UT Austin",
+      location: "Austin, Texas",
+      roles: [
+        {
+          position: "Lab Manager",
+          startDate: "Jun 2021",
+          endDate: "Jul 2023",
+          summary: [
+            "Managed day-to-day lab operations, including participant recruitment, scheduling, and research compliance.",
+            "Coordinated pediatric MRI data collection with children and adolescents, and co-authored a paper on best practices for it.",
+            "Trained and supervised undergraduate research assistants.",
+            "Analyzed brain-imaging and academic data, contributing to publications in Cerebral Cortex, Cell Reports, and Mind, Brain, and Education.",
+          ],
+        },
+        {
+          position: "Research Assistant",
+          startDate: "Jul 2018",
+          endDate: "Jun 2021",
+          summary: [
+            "Supported MRI and behavioral testing sessions with youth participants, plus data entry and processing.",
+            "First-authored a Frontiers for Young Minds article explaining the lab's research to young readers.",
+          ],
+        },
+      ],
+    },
+    {
+      company: "Center for Science & Law",
+      location: "Houston, Texas",
+      roles: [
+        {
+          position: "Research Fellow",
+          startDate: "Sep 2019",
+          endDate: "Sep 2020",
+          summary: [
+            "Supported data analysis at a nonprofit research center working at the intersection of neuroscience and the law.",
+          ],
+        },
+      ],
+    },
+  ],
+  education: [
+    {
+      credential: "B.S., Neuroscience",
+      school: "The University of Texas at Austin",
+      dates: "2017 – 2021",
+    },
+    {
+      credential: "Certificate, Forensic Science and Technology",
+      school: "The University of Texas at Austin",
+    },
+  ],
   research: [
     {
       name: "Learning & the bilingual brain",
@@ -112,10 +197,9 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   about: {
-    // TODO: replace with details from LinkedIn (education, positions, interests).
     description: [
-      "I'm AnnaCarolina Garza, a researcher at The University of Texas at Austin working in developmental cognitive neuroscience.",
-      "My work brings together brain imaging and educational outcomes — asking how the networks that support flexible, goal-directed thinking develop across childhood and adolescence, and how they relate to learning for students from diverse language backgrounds.",
+      "I'm AnnaCarolina Garza, a Research Associate at Gibson Consulting Group in Austin, where I work on research and evaluation projects for educational organizations.",
+      "I earned my B.S. in Neuroscience at The University of Texas at Austin and spent five years in its Developmental Cognitive Neuroscience Lab, first as a research assistant and then as lab manager. That work — studying how the brain networks behind flexible, goal-directed thinking relate to learning for students from diverse language backgrounds — shapes how I approach education research today.",
     ],
     collaborators: [
       {

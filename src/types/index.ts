@@ -10,6 +10,8 @@ export interface SiteConfig extends HeaderProps {
 
 export interface SiteContent {
   hero: HeroProps;
+  experience: ExperienceProps[];
+  education: EducationProps[];
   research: ResearchTheme[];
   publications: Publication[];
   about: AboutProps;
@@ -56,4 +58,24 @@ export interface AboutProps {
 export interface HeaderProps {
   initials: string;
   navLinks: { text: string; href: string }[];
+}
+
+export interface Role {
+  position: string;
+  startDate: string;
+  endDate: string;
+  summary: string[];
+}
+
+export interface ExperienceProps {
+  company: string;
+  location: string;
+  href?: string;
+  roles: Role[];
+}
+
+export interface EducationProps {
+  school: string;
+  credential: string;
+  dates?: string;
 }

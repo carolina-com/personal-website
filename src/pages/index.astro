@@ -2,8 +2,10 @@
 import { SITE_CONTENT, SITE_CONFIG } from "@config";
 import Hero from "@components/Hero.astro";
 import Layout from "@layouts/Layout.astro";
+import Experience from "@components/Experience.astro";
 import Research from "@components/Research.astro";
 import Publications from "@components/Publications.astro";
+import Education from "@components/Education.astro";
 import About from "@components/About.astro";
 
 import "../styles/global.css";
@@ -11,10 +13,12 @@ import "../styles/global.css";
 
 <Layout>
   <Hero {...SITE_CONTENT.hero} />
-  <Research research={SITE_CONTENT.research} />
+  <Experience experience={SITE_CONTENT.experience} />
   <Publications
     publications={SITE_CONTENT.publications}
     profileHref={SITE_CONFIG.socialLinks[0].href}
   />
+  <Research research={SITE_CONTENT.research} />
+  <Education education={SITE_CONTENT.education} />
   <About {...SITE_CONTENT.about} />
 </Layout>
