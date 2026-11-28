@@ -8,6 +8,7 @@ const {
   title,
   description,
   initials,
+  photo,
   navLinks,
   lang,
   author,
@@ -30,6 +31,7 @@ const ogImgUrl =
     <meta name="author" content={author} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/annacarolina.jpg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
 
@@ -48,7 +50,7 @@ const ogImgUrl =
     <meta property="twitter:image" content={ogImgUrl} />
   </head>
   <body class="bg-black font-sans">
-    <Header initials={initials} navLinks={navLinks} />
+    <Header initials={initials} photo={photo} navLinks={navLinks} />
     <main class="mx-auto max-w-3xl px-5">
       <slot />
     </main>

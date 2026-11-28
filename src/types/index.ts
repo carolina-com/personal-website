@@ -52,11 +52,14 @@ export interface Collaborator {
 
 export interface AboutProps {
   description: string[];
+  image: string;
+  name: string;
   collaborators: Collaborator[];
 }
 
 export interface HeaderProps {
   initials: string;
+  photo: string;
   navLinks: { text: string; href: string }[];
 }
 

@@ -12,6 +12,7 @@ export const SITE_CONFIG: SiteConfig = {
     "AnnaCarolina Garza is a Research Associate at Gibson Consulting Group in Austin, Texas, with a background in developmental cognitive neuroscience from The University of Texas at Austin.",
   lang: "en",
   initials: "AG",
+  photo: "/annacarolina.jpg",
   navLinks: [
     { text: "Experience", href: "#experience" },
     { text: "Publications", href: "#publications" },
@@ -197,6 +198,8 @@ export const SITE_CONTENT: SiteContent = {
     },
   ],
   about: {
+    name: "AnnaCarolina Garza",
+    image: "/annacarolina.jpg",
     description: [
       "I'm AnnaCarolina Garza, a Research Associate at Gibson Consulting Group in Austin, where I work on research and evaluation projects for educational organizations.",
       "I earned my B.S. in Neuroscience at The University of Texas at Austin and spent five years in its Developmental Cognitive Neuroscience Lab, first as a research assistant and then as lab manager. That work — studying how the brain networks behind flexible, goal-directed thinking relate to learning for students from diverse language backgrounds — shapes how I approach education research today.",

@@ -1,17 +1,25 @@
 ---
+import { Image } from "astro:assets";
 import Menu from "@icons/Menu.astro";
 import type { HeaderProps } from "@types";
 
 type Props = HeaderProps;
 
-const { initials, navLinks } = Astro.props;
+const { initials, photo, navLinks } = Astro.props;
 ---
 
 <header
   class="sticky top-0 z-50 mx-auto flex max-w-5xl animate-slide-in justify-between bg-black px-5 py-6"
 >
   <a href="/" aria-label="Home link">
-    <span class="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-serif text-lg font-bold text-[#fff]">{initials}</span>
+    <Image
+      class="h-11 w-11 rounded-full object-cover"
+      src={photo}
+      width="45"
+      height="45"
+      alt={`${initials} — home`}
+      priority
+    />
   </a>
 
   <button
