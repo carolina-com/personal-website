@@ -1,0 +1,20 @@
+---
+import { SITE_CONTENT, SITE_CONFIG } from "@config";
+import Hero from "@components/Hero.astro";
+import Layout from "@layouts/Layout.astro";
+import Research from "@components/Research.astro";
+import Publications from "@components/Publications.astro";
+import About from "@components/About.astro";
+
+import "../styles/global.css";
+---
+
+<Layout>
+  <Hero {...SITE_CONTENT.hero} />
+  <Research research={SITE_CONTENT.research} />
+  <Publications
+    publications={SITE_CONTENT.publications}
+    profileHref={SITE_CONFIG.socialLinks[0].href}
+  />
+  <About {...SITE_CONTENT.about} />
+</Layout>

@@ -1,0 +1,25 @@
+---
+import Section from "./Section.astro";
+import type { ResearchTheme } from "@types";
+
+interface Props {
+  research: ResearchTheme[];
+}
+
+const { research } = Astro.props;
+---
+
+<Section text="Research" href="research">
+  <div class="grid gap-6 sm:grid-cols-2">
+    {
+      research.map(({ name, summary }) => (
+        <div class="relative z-1 rounded-2xl border border-neutral/20 bg-[#1c232d]/85 p-6 before:absolute before:inset-0 before:z-[-1] before:rounded-2xl before:bg-[url(/raja.png)] before:bg-size-[128px] before:bg-repeat before:opacity-5 before:content-['']">
+          <h3 class="mb-3 font-serif text-2xl font-medium text-primary">
+            {name}
+          </h3>
+          <p class="text-base text-neutral">{summary}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>

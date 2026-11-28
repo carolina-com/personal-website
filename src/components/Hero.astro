@@ -1,0 +1,56 @@
+---
+import type { HeroProps } from "@types";
+type Props = HeroProps;
+
+const { name, specialty, summary, affiliation, email, ctaHref, ctaText, stats } =
+  Astro.props;
+---
+
+<section class="py-24 md:py-32" id="hero">
+  <p class="mb-4 text-sm font-medium tracking-wide text-neutral uppercase">
+    {affiliation}
+  </p>
+  <h1
+    class="mb-3 font-serif text-5xl font-bold tracking-tightest break-words text-white sm:text-7xl md:text-8xl"
+  >
+    {name}
+  </h1>
+  <p
+    class="mb-9 font-serif text-3xl font-bold tracking-tighter text-primary sm:text-4xl md:text-5xl"
+  >
+    {specialty}
+  </p>
+  <p class="mb-12 text-base font-normal text-neutral md:text-lg">
+    {summary}
+  </p>
+
+  <dl class="mb-14 flex flex-wrap gap-x-10 gap-y-4">
+    {
+      stats.map(({ label, value }) => (
+        <div>
+          <dt class="text-xs text-neutral">{label}</dt>
+          <dd class="font-serif text-4xl font-bold text-white">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <div class="flex flex-wrap gap-4">
+    <a
+      class="inline-block rounded-full bg-primary px-8 py-5 text-sm leading-5 font-medium text-[#fff]"
+      href={ctaHref}
+      target="_blank"
+      rel="noopener">{ctaText}</a
+    >
+    {
+      email && (
+        <a
+          class="inline-block rounded-full border border-neutral/40 px-8 py-5 text-sm leading-5 font-medium text-white hover:border-primary"
+          href={`mailto:${email}`}
+        >
+          Get in Touch
+        </a>
+      )
+    }
+  </div>
+</section>

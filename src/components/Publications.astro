@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro";
+import type { Publication } from "@types";
+
+interface Props {
+  publications: Publication[];
+  profileHref: string;
+}
+
+const { publications, profileHref } = Astro.props;
+
+// Emphasize her name in author lists.
+const highlight = (authors: string) =>
+  authors.replace(
+    /\b(AC Garza|A Garza)\b/g,
+    '<strong class="font-semibold text-white">$1</strong>',
+  );
+---
+
+<Section text="Publications" href="publications">
+  <ol class="list-none">
+    {
+      publications.map(({ title, authors, venue, year, citations, href, note }) => (
+        <li class="mb-10 border-l-2 border-neutral/20 pl-6 hover:border-primary">
+          <span class="text-sm text-white/70">{year}</span>
+          <h3 class="mt-1 mb-2 font-serif text-2xl leading-snug font-semibold text-white">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener"
+              class="hover:text-primary"
+            >
+              {title}
+            </a>
+          </h3>
+          <p class="mb-1 text-base text-neutral" set:html={highlight(authors)} />
+          <p class="text-base text-neutral italic">{venue}</p>
+          <p class="mt-2 flex flex-wrap gap-x-4 text-xs text-white/70">
+            {citations !== undefined && <span>Cited by {citations}</span>}
+            {note && <span class="text-primary">{note}</span>}
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+  <a
+    href={profileHref}
+    target="_blank"
+    rel="noopener"
+    class="text-white after:relative after:-bottom-1.25 after:content-[url(/external.svg)] hover:underline"
+  >
+    Full list on Google Scholar
+  </a>
+</Section>

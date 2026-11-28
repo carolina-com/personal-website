@@ -1,0 +1,35 @@
+---
+import Section from "./Section.astro";
+import type { AboutProps } from "@types";
+
+type Props = AboutProps;
+
+const { description, collaborators } = Astro.props;
+---
+
+<Section text="About Me" href="about">
+  <div class="mb-14 space-y-5">
+    {description.map((p) => <p class="text-base text-neutral">{p}</p>)}
+  </div>
+
+  <h3 class="mb-6 font-serif text-2xl font-semibold text-white">
+    Collaborators
+  </h3>
+  <ul class="grid list-none gap-4 sm:grid-cols-3">
+    {
+      collaborators.map(({ name, role, href }) => (
+        <li>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener"
+            class="block h-full rounded-xl border border-neutral/20 p-4 hover:border-primary"
+          >
+            <span class="block font-medium text-white">{name}</span>
+            <span class="text-xs text-neutral">{role}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Section>
